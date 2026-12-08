@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+ <title id="title">Web Security Platform</title><desc id="desc">Scoped assessments. Reviewable findings.</desc>
+ <rect width="1200" height="320" rx="18" fill="#1c1f25"/>
+ <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+ <text x="48" y="55" fill="#f87171" font-size="12" font-weight="700" letter-spacing="3">LOCAL SECURITY ASSESSMENT WORKSPACE</text>
+ <text x="48" y="130" fill="#f8fafc" font-size="46" font-weight="700">Web Security Platform</text>
+ <text x="50" y="175" fill="#cbd5e1" font-size="19">Scoped assessments. Reviewable findings.</text>
+ <path d="M50 215H410" stroke="#f87171" stroke-width="2" opacity=".55"/>
+ <text x="50" y="265" fill="#94a3b8" font-size="13" letter-spacing="1">SOURCE • WORKFLOW • EVIDENCE</text>
+ </g>
+<g transform="translate(720 48)"><rect width="420" height="224" rx="8" fill="#272b33"/>
+<rect width="6" height="224" fill="#ef4444"/>
+<g font-family="monospace" font-size="14" fill="#e5e7eb"><text x="30" y="40">ASSESSMENT LIFECYCLE</text><text x="55" y="86">Authorize scope</text><text x="55" y="131">Collect bounded evidence</text><text x="55" y="176">Review and report</text></g>
+<path d="M30 82V172" stroke="#6b7280" stroke-width="2"/>
+<g fill="#f87171"><circle cx="30" cy="81" r="5"/><circle cx="30" cy="126" r="5"/><circle cx="30" cy="171" r="5"/></g></g></svg>

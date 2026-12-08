@@ -1,0 +1,52 @@
+# API route reference
+
+Routes below are extracted from the unchanged route decorators. Read the linked handler for validation, access checks and response details. Runtime schemas are authoritative where available.
+
+| Method | Path | Handler |
+| --- | --- | --- |
+| `GET` | `/api/v1/health` | [`health`](backend/app/api/routes.py#L85) |
+| `POST` | `/api/v1/auth/register` | [`register`](backend/app/api/routes.py#L90) |
+| `POST` | `/api/v1/auth/login` | [`login`](backend/app/api/routes.py#L107) |
+| `POST` | `/api/v1/auth/logout` | [`logout`](backend/app/api/routes.py#L117) |
+| `GET` | `/api/v1/users/me` | [`me`](backend/app/api/routes.py#L125) |
+| `GET` | `/api/v1/users` | [`users`](backend/app/api/routes.py#L130) |
+| `POST` | `/api/v1/projects` | [`create_project`](backend/app/api/routes.py#L142) |
+| `GET` | `/api/v1/projects` | [`projects`](backend/app/api/routes.py#L155) |
+| `GET` | `/api/v1/projects/{project_id}` | [`project`](backend/app/api/routes.py#L169) |
+| `PUT` | `/api/v1/projects/{project_id}` | [`update_project`](backend/app/api/routes.py#L176) |
+| `DELETE` | `/api/v1/projects/{project_id}` | [`delete_project`](backend/app/api/routes.py#L193) |
+| `POST` | `/api/v1/projects/{project_id}/targets` | [`create_target`](backend/app/api/routes.py#L206) |
+| `GET` | `/api/v1/projects/{project_id}/targets` | [`targets`](backend/app/api/routes.py#L230) |
+| `PUT` | `/api/v1/targets/{target_id}` | [`update_target`](backend/app/api/routes.py#L248) |
+| `DELETE` | `/api/v1/targets/{target_id}` | [`delete_target`](backend/app/api/routes.py#L282) |
+| `POST` | `/api/v1/targets/{target_id}/scans` | [`create_scan`](backend/app/api/routes.py#L295) |
+| `GET` | `/api/v1/scans` | [`scans`](backend/app/api/routes.py#L328) |
+| `GET` | `/api/v1/scans/{scan_id}` | [`scan`](backend/app/api/routes.py#L379) |
+| `POST` | `/api/v1/scans/{scan_id}/cancel` | [`cancel`](backend/app/api/routes.py#L386) |
+| `GET` | `/api/v1/scans/{scan_id}/findings` | [`findings`](backend/app/api/routes.py#L401) |
+| `GET` | `/api/v1/scanner/capabilities` | [`scanner_capabilities`](backend/app/api/routes.py#L409) |
+| `GET` | `/api/v1/scans/{scan_id}/configuration` | [`scan_configuration`](backend/app/api/routes.py#L422) |
+| `POST` | `/api/v1/targets/{target_id}/openapi` | [`import_openapi`](backend/app/api/routes.py#L429) |
+| `GET` | `/api/v1/scans/{scan_id}/services` | [`services`](backend/app/api/routes.py#L464) |
+| `GET` | `/api/v1/scans/{scan_id}/endpoints` | [`endpoints`](backend/app/api/routes.py#L476) |
+| `GET` | `/api/v1/scans/{scan_id}/evidence` | [`evidence`](backend/app/api/routes.py#L488) |
+| `GET` | `/api/v1/findings/{finding_id}` | [`finding_detail`](backend/app/api/routes.py#L496) |
+| `GET` | `/api/v1/findings/{finding_id}/evidence` | [`finding_evidence`](backend/app/api/routes.py#L507) |
+| `GET` | `/api/v1/findings/{finding_id}/history` | [`finding_history`](backend/app/api/routes.py#L517) |
+| `PUT` | `/api/v1/findings/{finding_id}/status` | [`set_finding_status`](backend/app/api/routes.py#L529) |
+| `GET` | `/api/v1/projects/{project_id}/findings` | [`project_findings`](backend/app/api/routes.py#L558) |
+| `GET` | `/api/v1/scans/compare/{older_id}/{newer_id}` | [`compare_scans`](backend/app/api/routes.py#L576) |
+| `GET` | `/api/v1/scans/{scan_id}/request-export` | [`request_export`](backend/app/api/routes.py#L610) |
+| `POST` | `/api/v1/scans/{scan_id}/imports/{tool}` | [`import_tool_findings`](backend/app/api/routes.py#L635) |
+| `GET` | `/api/v1/targets/{target_id}` | [`get_target`](backend/app/api/routes.py#L662) |
+| `GET` | `/api/v1/dashboard/overview` | [`dashboard_overview`](backend/app/api/product.py#L33) |
+| `GET` | `/api/v1/targets` | [`all_targets`](backend/app/api/product.py#L40) |
+| `GET` | `/api/v1/projects/{project_id}/scans` | [`project_scans`](backend/app/api/product.py#L62) |
+| `GET` | `/api/v1/findings` | [`list_findings`](backend/app/api/product.py#L81) |
+| `PUT` | `/api/v1/users/me` | [`update_profile`](backend/app/api/product.py#L132) |
+| `GET` | `/api/v1/auth/session` | [`session_status`](backend/app/api/product.py#L168) |
+| `GET` | `/api/v1/scanner/settings` | [`scanner_settings`](backend/app/api/product.py#L183) |
+| `POST` | `/api/v1/reports` | [`create_report`](backend/app/api/product.py#L208) |
+| `GET` | `/api/v1/reports` | [`reports`](backend/app/api/product.py#L265) |
+| `GET` | `/api/v1/reports/{report_id}` | [`report_detail`](backend/app/api/product.py#L292) |
+| `GET` | `/api/v1/reports/{report_id}/download` | [`download_report`](backend/app/api/product.py#L299) |

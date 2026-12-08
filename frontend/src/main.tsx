@@ -1,0 +1,22 @@
+import React,{lazy,Suspense} from 'react'
+import {createRoot} from 'react-dom/client'
+import {BrowserRouter,Navigate,Route,Routes} from 'react-router-dom'
+import AppLayout from './layouts/AppLayout'
+import Auth from './pages/Auth'
+import Projects from './pages/Projects'
+import ProjectDetail from './pages/ProjectDetail'
+import Targets from './pages/Targets'
+import NewScan from './pages/NewScan'
+import Scans from './pages/Scans'
+import ScanDetail from './pages/ScanDetail'
+import Findings from './pages/Findings'
+import FindingDetail from './pages/FindingDetail'
+import Reports from './pages/Reports'
+import Settings from './pages/Settings'
+import {LoadingPanel} from './components/ui'
+import {token} from './services/api'
+import {ThemeProvider} from './components/ThemeProvider'
+import './styles/index.css'
+const Dashboard=lazy(()=>import('./pages/Dashboard'))
+function Protected({children}:{children:React.ReactNode}){return token.get()?children:<Navigate to="/login" replace/>}
+createRoot(document.getElementById('root')!).render(<React.StrictMode><ThemeProvider><BrowserRouter><Suspense fallback={<LoadingPanel/>}><Routes><Route path="/login" element={<Auth/>}/><Route path="/register" element={<Auth register/>}/><Route element={<Protected><AppLayout/></Protected>}><Route path="/" element={<Dashboard/>}/><Route path="/projects" element={<Projects/>}/><Route path="/projects/:id" element={<ProjectDetail/>}/><Route path="/targets" element={<Targets/>}/><Route path="/targets/:id/scan" element={<NewScan/>}/><Route path="/scans/new" element={<NewScan/>}/><Route path="/scans" element={<Scans/>}/><Route path="/scans/:id" element={<ScanDetail/>}/><Route path="/findings" element={<Findings/>}/><Route path="/findings/:id" element={<FindingDetail/>}/><Route path="/reports" element={<Reports/>}/><Route path="/settings" element={<Settings/>}/></Route><Route path="*" element={<Navigate to="/"/>}/></Routes></Suspense></BrowserRouter></ThemeProvider></React.StrictMode>)
